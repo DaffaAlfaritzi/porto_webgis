@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portofolio | Satrio Muhammad Alif, S.T., M.T., Ph.D.</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="#home" class="nav-brand">Portofolio</a>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Buka menu navigasi"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="nav-menu" id="navMenu">
+          <a href="publikasi.html" class="nav-link"> Daftar Publikasi </a>
+          <a
+            href="/webgis_pergeseran/index.html"
+            class="nav-link"
+            id="webgisLink"
+          >
+            WebGIS Deformasi
+          </a>
+          <button type="button" class="nav-link nav-btn" id="openContactModal">
+            Contact
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <main id="home" class="hero">
+      <!-- Latar Cahaya Neon Ungu & Biru -->
+      <!-- Latar Cahaya Neon Ungu & Biru -->
+      <div class="hero-bg-glow" aria-hidden="true">
+        <div class="glow-orb glow-purple" data-parallax="18"></div>
+        <div class="glow-orb glow-blue" data-parallax="-14"></div>
+      </div>
+
+      <div class="hero-container">
+        <!-- Sisi Kiri Foto (Hello, I'm + 2 Baris Nama & Gelar) -->
+        <div class="hero-left" data-parallax="-6">
+          <p class="hero-greeting reveal-fade">Hello, I'm</p>
+          <h1
+            class="hero-name interactive-text"
+            aria-label="Satrio Muhammad Alif, S.T., M.T., Ph.D."
+          >
+            <span class="split-line" data-split-chars
+              >Satrio Muhammad Alif,</span
+            >
+            <span class="split-line" data-split-chars>S.T., M.T., Ph.D.</span>
+          </h1>
+        </div>
+
+        <!-- Tengah: Foto Dosen -->
+        <div class="hero-center">
+          <div class="hero-image-wrapper">
+            <img
+              src="assets/pasat.png"
+              alt="Satrio Muhammad Alif, S.T., M.T., Ph.D."
+              class="hero-portrait"
+            />
+          </div>
+        </div>
+
+        <!-- Sisi Kanan Foto (2 Baris: Peneliti Super + Paranormal Gempa) -->
+        <div class="hero-right" data-parallax="6">
+          <h2
+            class="hero-role-main interactive-text"
+            aria-label="Peneliti Super"
+          >
+            <span class="split-line" data-split-chars>Peneliti Super</span>
+          </h2>
+          <p
+            class="hero-role-sub"
+            id="roleSubText"
+            data-target-text="Paranormal Gempa"
+          >
+            Paranormal Gempa
+          </p>
+        </div>
+      </div>
+
+      <!-- Indikator Scroll ke Bagian Berikutnya -->
+      <div class="scroll-indicator" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-line"></div>
+      </div>
+    </main>
+
+    <!-- ================= SECTION 2: ABOUT & INSPIRATOR ================= -->
+    <section id="about" class="about-section">
+      <!-- Lingkaran Cahaya Ungu Kecil yang Menyebar & Bergerak di Background -->
+      <div class="about-bg-orbs" aria-hidden="true">
+        <span class="about-orb orb-1"></span>
+        <span class="about-orb orb-2"></span>
+        <span class="about-orb orb-3"></span>
+        <span class="about-orb orb-4"></span>
+      </div>
+
+      <div class="about-container">
+        <!-- Badge Kecil ala Referensi -->
+        <div class="section-pill reveal-item">
+          <span>Tentang</span>
+        </div>
+
+        <!-- Nama Lengkap Tanpa Gelar -->
+        <h2 class="about-title reveal-item">Satrio Muhammad Alif</h2>
+
+        <!-- Deskripsi Singkat -->
+        <p class="about-desc reveal-item">
+          Satrio Muhammad Alif ialah seorang petualang ilmu yang memiliki
+          ketertarikan pada salah satu pertanda hari kiamat dan kehilangan
+          kebahagiaan semu.
+        </p>
+
+        <!-- Subjudul Semi-Bold -->
+        <h3 class="inspirator-heading reveal-item">Inspirator</h3>
+
+        <!-- 4 Kartu Foto Rounded + Nama Inspirator (Foto Dummy Sementara) -->
+        <div class="inspirator-grid">
+          <!-- Ganti src dengan assets/foto.jpg saat foto asli sudah siap -->
+          <div class="inspirator-card reveal-item">
+            <div class="inspirator-photo-wrap">
+              <img
+                src="assets/irwan.jpg"
+                alt="Irwan Meilano"
+                class="inspirator-photo"
+              />
+            </div>
+            <p class="inspirator-name">Irwan Meilano</p>
+          </div>
+
+          <div class="inspirator-card reveal-item">
+            <div class="inspirator-photo-wrap">
+              <img
+                src="assets/endra.jpg"
+                alt="Endra Gunawan"
+                class="inspirator-photo"
+              />
+            </div>
+            <p class="inspirator-name">Endra Gunawan</p>
+          </div>
+
+          <div class="inspirator-card reveal-item">
+            <div class="inspirator-photo-wrap">
+              <img
+                src="assets/kuo.jpg"
+                alt="Kuo-En Ching"
+                class="inspirator-photo"
+              />
+            </div>
+            <p class="inspirator-name">Kuo-En Ching</p>
+          </div>
+
+          <div class="inspirator-card reveal-item">
+            <div class="inspirator-photo-wrap">
+              <img
+                src="assets/takeshi.jpg"
+                alt="Takeshi Sagiya"
+                class="inspirator-photo"
+              />
+            </div>
+            <p class="inspirator-name">Takeshi Sagiya</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Popup Modal Contact -->
+    <div
+      class="modal-overlay"
+      id="contactModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      hidden
+    >
+      <div class="modal-card">
+        <button
+          type="button"
+          class="modal-close"
+          id="closeContactModal"
+          aria-label="Tutup jendela kontak"
+        >
+          &times;
+        </button>
+
+        <div class="modal-header">
+          <span class="modal-badge">Kontak &amp; Profil Akademik</span>
+          <h3 id="modalTitle">Hubungi Saya</h3>
+          <p>Satrio Muhammad Alif, S.T., M.T., Ph.D.</p>
+        </div>
+
+        <div class="modal-body">
+          <!-- Item Email (Ganti alamat email sesuai aslinya nanti) -->
+          <div class="contact-item">
+            <div class="contact-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label">Email Institusi</span>
+              <a
+                href="mailto:satrio.muhammad@gt.itera.ac.id"
+                class="contact-value"
+                id="emailText"
+              >
+                satrio.muhammad@gt.itera.ac.id
+              </a>
+            </div>
+            <button
+              type="button"
+              class="copy-btn"
+              id="copyEmailBtn"
+              data-email="satrio.alif@gt.itera.ac.id"
+            >
+              Salin
+            </button>
+          </div>
+
+          <!-- Item Google Scholar (Ganti href dengan URL Google Scholar asli nanti) -->
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="contact-item contact-link-card"
+            id="scholarLink"
+          >
+            <div class="contact-icon" aria-hidden="true">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M12 3L2 8.5l10 5.5 10-5.5L12 3z" />
+                <path d="M6 11v5.5c0 1.8 2.7 3.5 6 3.5s6-1.7 6-3.5V11" />
+              </svg>
+            </div>
+            <div class="contact-info">
+              <span class="contact-label">Publikasi &amp; Sitasi</span>
+              <span class="contact-value">Google Scholar</span>
+            </div>
+            <span class="external-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast Notifikasi untuk Link Dummy -->
+    <div
+      class="toast"
+      id="toastNotification"
+      role="status"
+      aria-live="polite"
+    ></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

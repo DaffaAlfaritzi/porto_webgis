@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WebGIS Deformasi & Geodinamika Pulau Sumatera</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Peta Utama (Full Screen Background) -->
+    <div id="map"></div>
+
+    <!-- NAVBAR ATAS (Floating & Rounded) -->
+    <header class="floating-navbar glass-panel">
+      <div class="nav-left">
+        <div class="logo-group">
+          <img src="assets/itera_logo.png" alt="Logo ITERA" class="nav-logo" />
+          <img src="assets/ftik.png" alt="Logo FTIK" class="nav-logo" />
+          <img
+            src="assets/gt.png"
+            alt="Logo Teknik Geomatika"
+            class="nav-logo"
+          />
+        </div>
+        <div class="nav-divider"></div>
+        <div class="nav-title-wrap">
+          <span class="nav-title-accent">WebGIS</span>
+          <span class="nav-title-main"
+            >Geodesi untuk Geodinamika — Pulau Sumatera</span
+          >
+        </div>
+      </div>
+      <div class="nav-right">
+        <button id="btnContact" class="btn-contact">Contact</button>
+      </div>
+    </header>
+
+    <!-- SIDEBAR KIRI: Deskripsi & Kontrol Layer -->
+    <aside class="sidebar-left">
+      <!-- Hero / Judul Kiri -->
+      <div class="hero-info">
+        <span class="course-badge">GEODESI UNTUK GEODINAMIKA (GuG)</span>
+        <h1>Dashboard Interpolasi Pergeseran Tektonik Sumatera</h1>
+        <p>
+          Klik titik mana pun di peta untuk mengestimasi pergeseran terhadap
+          <strong>ITRF 2014</strong>, <strong>Sundaland</strong>, dan
+          <strong>Pasca Gempa</strong> secara otomatis (IDW).
+        </p>
+      </div>
+
+      <!-- Kotak Kontrol Layer (Floating Glassmorphism) -->
+      <div class="control-card glass-panel">
+        <div class="card-header">
+          <span class="card-icon">❖</span>
+          <span>KONTROL TITIK & LAYER</span>
+        </div>
+
+        <!-- Dropdown Pilih Stasiun Sampel -->
+        <div class="control-group">
+          <label for="stationSelect" class="control-label"
+            >Cari Titik Sampel Pengamatan:</label
+          >
+          <select id="stationSelect" class="glass-select">
+            <option value="">-- Pilih Stasiun GNSS (Memuat...) --</option>
+          </select>
+        </div>
+
+        <!-- Dropdown Epok Pasca Gempa (5 Periode dari visdis-1 s.d. visdis-5) -->
+        <div class="control-group">
+          <label for="epochSelect" class="control-label"
+            >Fokus Periode Pasca Gempa:</label
+          >
+          <select id="epochSelect" class="glass-select">
+            <option value="1">Periode 1 (2005–2010)</option>
+            <option value="2">Periode 2 (2010–2015)</option>
+            <option value="3">Periode 3 (2015–2020)</option>
+            <option value="4">Periode 4 (2020–2025)</option>
+            <option value="5" selected>Periode 5 (2025–2030)</option>
+          </select>
+        </div>
+
+        <!-- Multi-Toggle 3 Layer Vektor Pergeseran -->
+        <div class="control-group">
+          <label class="control-label"
+            >Layer Vektor Pergeseran (Bisa Pilih &gt;1):</label
+          >
+          <div class="vector-chip-group" id="vectorChipGroup">
+            <button type="button" class="vector-chip active" data-vector="itrf">
+              <span class="chip-dot dot-itrf"></span>ITRF 2014
+            </button>
+            <button type="button" class="vector-chip" data-vector="sunda">
+              <span class="chip-dot dot-sunda"></span>Sundaland
+            </button>
+            <button type="button" class="vector-chip" data-vector="post">
+              <span class="chip-dot dot-post"></span>Pasca Gempa
+            </button>
+          </div>
+        </div>
+
+        <!-- Slider Skala Visual Panah Vektor (ITRF, Sundaland, & Pasca Gempa) -->
+        <div class="vector-scale-row">
+          <div class="scale-header">
+            <label for="vectorScaleSlider" class="control-label"
+              >Skala Panah Vektor:</label
+            >
+            <span id="vectorScaleValue" class="scale-badge">1.0×</span>
+          </div>
+          <input
+            type="range"
+            id="vectorScaleSlider"
+            class="glass-range"
+            min="0.3"
+            max="3.0"
+            step="0.1"
+            value="1.0"
+          />
+        </div>
+
+        <!-- Toggle Layer -->
+        <div class="toggle-list">
+          <div class="toggle-item">
+            <span
+              >Titik Sampel (<span id="toggleStationCount">125</span>
+              Titik)</span
+            >
+            <label class="switch">
+              <input type="checkbox" id="toggleStations" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-item">
+            <span>Batas Pulau Sumatera</span>
+            <label class="switch">
+              <input type="checkbox" id="toggleAOI" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- SIDEBAR KANAN: Panel Informasi & Analisis Lengkap -->
+    <aside class="sidebar-right">
+      <div class="info-card glass-panel">
+        <div class="card-header">
+          <span class="card-icon">🗺️</span>
+          <span>INFORMASI & ANALISIS PERGESERAN</span>
+        </div>
+
+        <!-- Ringkasan Statistik Model -->
+        <div class="summary-badges">
+          <div class="badge-box">
+            <strong id="statCount">125</strong>
+            <span>Titik Sampel</span>
+          </div>
+        </div>
+
+        <!-- Detail Titik yang Diklik -->
+        <div class="selected-point-box">
+          <div class="point-title-row">
+            <h3 id="panelPointTitle">Belum Ada Titik Diklik</h3>
+            <span id="panelPointBadge" class="point-tag">Klik Peta</span>
+          </div>
+          <div id="panelMainMag" class="main-magnitude">0.00 mm/thn</div>
+          <div id="panelSubDesc" class="sub-magnitude">
+            Resultan terhadap ITRF 2014 (Klik di dalam AOI Sumatera)
+          </div>
+
+          <div class="coord-grid">
+            <div class="coord-row">
+              <span>Bujur (Lon)</span>
+              <strong id="infoLon">-</strong>
+            </div>
+            <div class="coord-row">
+              <span>Lintang (Lat)</span>
+              <strong id="infoLat">-</strong>
+            </div>
+            <div class="coord-row">
+              <span>Stasiun Terdekat</span>
+              <strong id="infoNearest">-</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel 1 & 2: Pergeseran Terhadap ITRF 2014 & Sundaland -->
+        <div class="section-subtitle">1 & 2. KECEPATAN SEKULER (mm/tahun)</div>
+        <div class="shift-table">
+          <div class="shift-head">
+            <span>Kerangka Acuan</span>
+            <span>Timur-Barat (E-W)</span>
+            <span>Utara-Selatan (N-S)</span>
+          </div>
+          <div class="shift-row">
+            <span class="ref-name">Terhadap ITRF 2014</span>
+            <strong id="valItrfEW" class="mono-val">-</strong>
+            <strong id="valItrfNS" class="mono-val">-</strong>
+          </div>
+          <div class="shift-row">
+            <span class="ref-name">Terhadap Sundaland</span>
+            <strong id="valSundaEW" class="mono-val">-</strong>
+            <strong id="valSundaNS" class="mono-val">-</strong>
+          </div>
+        </div>
+
+        <!-- Tabel 3: Pergeseran Pasca Gempa (visdis-1 s.d. visdis-5) -->
+        <div class="section-subtitle">
+          3. PERGESERAN PASCA GEMPA (<span id="visdisUnitLabel">cm</span>)
+        </div>
+        <div class="shift-table post-seismic-table">
+          <div class="shift-head">
+            <span>Periode Epok</span>
+            <span>Timur-Barat (E-W)</span>
+            <span>Utara-Selatan (N-S)</span>
+          </div>
+          <div class="shift-row" data-epoch="1">
+            <span>2005–2010</span>
+            <strong id="pg1EW" class="mono-val">-</strong>
+            <strong id="pg1NS" class="mono-val">-</strong>
+          </div>
+          <div class="shift-row" data-epoch="2">
+            <span>2010–2015</span>
+            <strong id="pg2EW" class="mono-val">-</strong>
+            <strong id="pg2NS" class="mono-val">-</strong>
+          </div>
+          <div class="shift-row" data-epoch="3">
+            <span>2015–2020</span>
+            <strong id="pg3EW" class="mono-val">-</strong>
+            <strong id="pg3NS" class="mono-val">-</strong>
+          </div>
+          <div class="shift-row" data-epoch="4">
+            <span>2020–2025</span>
+            <strong id="pg4EW" class="mono-val">-</strong>
+            <strong id="pg4NS" class="mono-val">-</strong>
+          </div>
+          <div class="shift-row active-epoch" data-epoch="5">
+            <span>2025–2030</span>
+            <strong id="pg5EW" class="mono-val">-</strong>
+            <strong id="pg5NS" class="mono-val">-</strong>
+          </div>
+        </div>
+
+        <!-- Skala Referensi Vektor Dinamis (Mengikuti Zoom & Slider) -->
+        <div class="vector-scale-legend">
+          <div class="section-subtitle">SKALA REFERENSI VEKTOR (1:1 PETA)</div>
+          <div class="scale-legend-box">
+            <div class="scale-legend-row">
+              <span class="scale-type-label">Sekuler (ITRF &amp; Sunda)</span>
+              <div class="scale-arrow-wrap">
+                <div
+                  id="scaleBarSecular"
+                  class="scale-arrow-line sec-line"
+                ></div>
+                <span id="scaleValSecular" class="scale-ref-text"
+                  >20 mm/thn</span
+                >
+              </div>
+            </div>
+            <div class="scale-legend-row">
+              <span class="scale-type-label">Pasca Gempa (Visdis)</span>
+              <div class="scale-arrow-wrap">
+                <div id="scaleBarPost" class="scale-arrow-line post-line"></div>
+                <span id="scaleValPost" class="scale-ref-text">5 cm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Keterangan Simbol & Arah -->
+        <div class="legend-footer">
+          <div class="section-subtitle">KETERANGAN SIMBOL & ARAH</div>
+          <div class="legend-items">
+            <div class="legend-item">
+              <span class="dot dot-station"></span> Titik Sampel GNSS
+            </div>
+            <div class="legend-item">
+              <span class="dot dot-click"></span> Titik Klik Interpolasi
+            </div>
+            <div class="legend-item">
+              <span class="dot dot-aoi"></span> Outline AOI Sumatera
+            </div>
+            <div class="legend-item">
+              <span class="dot dot-vec"></span> Vektor ITRF 2014
+            </div>
+            <div class="legend-item">
+              <span class="dot dot-sunda-leg"></span> Vektor Sundaland
+            </div>
+            <div class="legend-item">
+              <span class="dot dot-post-leg"></span> Vektor Pasca Gempa
+            </div>
+          </div>
+          <p class="direction-note">
+            <strong>Konvensi Tanda:</strong> E-W (+) Timur, (-) Barat | N-S (+)
+            Utara, (-) Selatan.
+          </p>
+        </div>
+      </div>
+
+      <!-- Bar Koordinat Kursor & Zoom di Kanan Bawah -->
+      <div class="bottom-right-controls">
+        <div class="cursor-coord-pill glass-panel">
+          <span class="coord-dot">❖</span>
+          <span class="coord-label">KOORDINAT</span>
+          <strong id="cursorCoords">-0.58972, 101.34310</strong>
+        </div>
+        <div class="zoom-pill glass-panel">
+          <button id="btnZoomIn" title="Perbesar">+</button>
+          <button id="btnZoomOut" title="Perkecil">−</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MODAL CONTACT -->
+    <div id="contactModal" class="modal-overlay hidden">
+      <div class="modal-box glass-panel">
+        <div class="modal-header">
+          <h3>Informasi Pengembang & Mata Kuliah</h3>
+          <button id="closeModal" class="modal-close">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Mata Kuliah:</strong> Geodesi untuk Geodinamika (GuG)</p>
+          <p>
+            <strong>Dosen Pengampu:</strong> Satrio Muhammad Alif, S.T., M.T.
+          </p>
+          <p><strong>Program Studi:</strong> Teknik Geomatika — FTIK ITERA</p>
+          <hr class="modal-hr" />
+          <p class="modal-desc">
+            WebGIS ini menyajikan pemodelan interpolasi spasial nilai pergeseran
+            kerak bumi di Pulau Sumatera terhadap kerangka referensi global ITRF
+            2014, Blok Sundaland, serta variasi deformasi pasca gempa
+            (2005–2030).
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <!-- Main Script -->
+    <script src="script.js"></script>
+  </body>
+</html>
