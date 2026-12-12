@@ -726,6 +726,8 @@ function handlePointSelection(lat, lon, exactStationObj = null) {
   } else {
     clickedMarker.bindPopup(popupHTML, { offset: [0, -4] }).openPopup();
   }
+
+  updateRightSidebar(lat, lon, v, secInterp, exactStationObj);
 }
 
 function openMobilePointPopup(html) {
