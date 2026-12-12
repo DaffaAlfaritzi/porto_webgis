@@ -46,7 +46,24 @@
           >
         </div>
       </div>
-      <div class="nav-right">
+
+      <div class="nav-actions">
+        <a href="../index.html" class="btn-back-portfolio">
+          <svg
+            class="btn-back-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M19 12H5" />
+            <path d="M12 19l-7-7 7-7" />
+          </svg>
+          <span>Portofolio</span>
+        </a>
         <button id="btnContact" class="btn-contact">Contact</button>
       </div>
     </header>
@@ -153,6 +170,25 @@
             </label>
           </div>
         </div>
+        <!-- Tombol Kelola / Upload Data Admin -->
+        <button type="button" id="btnOpenAdmin" class="btn-admin-trigger">
+          <svg
+            width="15"
+            height="15"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="17 8 12 3 7 8" />
+            <line x1="12" y1="3" x2="12" y2="15" />
+          </svg>
+          <span>Kelola / Upload Data (Admin)</span>
+        </button>
       </div>
     </aside>
 
@@ -349,9 +385,256 @@
       </div>
     </div>
 
-    <!-- Leaflet JS -->
+    <!-- POPUP TITIK KHUSUS HP (Menimpa panel informasi di bagian bawah) -->
+    <div
+      id="mobilePointPopup"
+      class="mobile-popup-overlay hidden"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="mobile-popup-card">
+        <button
+          type="button"
+          id="closeMobilePopup"
+          class="mobile-popup-close"
+          aria-label="Tutup popup"
+        >
+          &times;
+        </button>
+        <div id="mobilePopupContent"></div>
+      </div>
+    </div>
+
+    <!-- MODAL LOGIN & MINI DASHBOARD ADMIN (SUPABASE) -->
+    <div
+      id="adminModal"
+      class="modal-overlay hidden"
+      role="dialog"
+      aria-modal="true"
+    >
+      <div class="admin-modal-box glass-panel">
+        <div class="admin-modal-header">
+          <div>
+            <span class="admin-badge">PANEL ADMIN GEODINAMIKA</span>
+            <h3 id="adminModalTitle">Login Admin Data GNSS</h3>
+          </div>
+          <div class="admin-header-actions">
+            <span id="adminUserEmail" class="admin-email-pill hidden"></span>
+            <button
+              type="button"
+              id="btnAdminLogout"
+              class="btn-admin-logout hidden"
+            >
+              Keluar
+            </button>
+            <button
+              type="button"
+              id="closeAdminModal"
+              class="admin-close-btn"
+              aria-label="Tutup"
+            >
+              &times;
+            </button>
+          </div>
+        </div>
+
+        <!-- TAMPILAN 1: FORM LOGIN -->
+        <div id="adminLoginView" class="admin-login-view">
+          <p class="admin-login-desc">
+            Masuk menggunakan akun admin untuk mengunggah titik stasiun baru
+            (format standar ITRF 2014) dan mengelola data di database.
+          </p>
+          <form id="adminLoginForm" class="admin-login-form">
+            <div class="admin-field">
+              <label for="adminEmail">Email Admin</label>
+              <input
+                type="email"
+                id="adminEmail"
+                placeholder="dosen@gt.itera.ac.id"
+                required
+              />
+            </div>
+            <div class="admin-field">
+              <label for="adminPassword">Password</label>
+              <input
+                type="password"
+                id="adminPassword"
+                placeholder="Masukkan password..."
+                required
+              />
+            </div>
+            <div id="adminLoginError" class="admin-alert error hidden"></div>
+            <button
+              type="submit"
+              id="btnAdminLoginSubmit"
+              class="btn-admin-primary"
+            >
+              Masuk ke Dashboard Data
+            </button>
+          </form>
+        </div>
+
+        <!-- TAMPILAN 2: MINI DASHBOARD UPLOAD & KELOLA DATA -->
+        <div id="adminDashboardView" class="admin-dashboard-view hidden">
+          <div id="adminStatusMsg" class="admin-alert hidden"></div>
+
+          <!-- Baris Atas: Kiri (Upload & Pratinjau) + Kanan (Peta Mini) -->
+          <div class="admin-top-grid">
+            <!-- Panel Upload -->
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h4>1. Upload Data Format ITRF 2014</h4>
+                <button
+                  type="button"
+                  id="btnDownloadTemplate"
+                  class="btn-admin-outline"
+                >
+                  &#8595; Download Template (.d)
+                </button>
+              </div>
+
+              <div id="dropZone" class="admin-dropzone">
+                <input
+                  type="file"
+                  id="fileInputITRF"
+                  accept=".d,.txt,.csv"
+                  hidden
+                />
+                <div class="dropzone-icon">&#8679;</div>
+                <p class="dropzone-title">
+                  Tarik &amp; lepaskan file di sini, atau
+                  <strong>klik untuk memilih file</strong>
+                </p>
+                <p class="dropzone-hint">
+                  Format 8 kolom (spasi/tab/koma):
+                  <code>Lon Lat Ve Vn SigE SigN Corr ID</code>
+                </p>
+              </div>
+
+              <!-- Pratinjau Tabel Sebelum Disimpan -->
+              <div id="previewContainer" class="preview-container hidden">
+                <div class="preview-head">
+                  <span id="previewSummary" class="preview-summary"></span>
+                  <div class="preview-actions">
+                    <button
+                      type="button"
+                      id="btnCancelPreview"
+                      class="btn-admin-ghost"
+                    >
+                      Batal
+                    </button>
+                    <button
+                      type="button"
+                      id="btnSaveToSupabase"
+                      class="btn-admin-primary small"
+                    >
+                      Simpan ke Peta
+                    </button>
+                  </div>
+                </div>
+                <div class="admin-table-wrap compact">
+                  <table class="admin-table">
+                    <thead>
+                      <tr>
+                        <th>ID</th>
+                        <th>Lon / Lat</th>
+                        <th>ITRF (E, N)</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody id="previewTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel Peta Mini -->
+            <div class="admin-panel">
+              <div class="admin-panel-head">
+                <h4>2. Pratinjau Plot Peta</h4>
+                <div class="mini-legend">
+                  <span><i class="ml-dot ml-base"></i>Dasar</span>
+                  <span><i class="ml-dot ml-saved"></i>Tersimpan</span>
+                  <span><i class="ml-dot ml-new"></i>Baru</span>
+                </div>
+              </div>
+              <div id="adminMiniMap" class="admin-mini-map"></div>
+              <p class="mini-map-note">
+                Klik baris pada daftar titik di bawah untuk langsung melihat
+                lokasinya di peta mini.
+              </p>
+            </div>
+          </div>
+
+          <!-- Baris Bawah: Daftar Seluruh Titik & Tombol Hapus -->
+          <div class="admin-panel">
+            <div class="admin-panel-head wrap">
+              <h4>
+                3. Daftar Seluruh Titik Stasiun (<span id="adminTotalCount"
+                  >0</span
+                >)
+              </h4>
+              <div class="admin-list-tools">
+                <div class="admin-filter-group">
+                  <button
+                    type="button"
+                    class="admin-filter-btn active"
+                    data-filter="all"
+                  >
+                    Semua
+                  </button>
+                  <button
+                    type="button"
+                    class="admin-filter-btn"
+                    data-filter="custom"
+                  >
+                    Upload Admin
+                  </button>
+                  <button
+                    type="button"
+                    class="admin-filter-btn"
+                    data-filter="base"
+                  >
+                    Data Dasar
+                  </button>
+                </div>
+                <input
+                  type="text"
+                  id="adminStationSearch"
+                  class="admin-search-input"
+                  placeholder="Cari ID stasiun..."
+                />
+              </div>
+            </div>
+
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>ID Stasiun</th>
+                    <th>Bujur / Lintang</th>
+                    <th>ITRF 2014 (mm/thn)</th>
+                    <th>Sundaland (mm/thn)</th>
+                    <th>Sumber</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminStationTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+<!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <!-- Main Script -->
+    <!-- Supabase JS v2 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Main Script & Admin Dashboard -->
     <script src="script.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
   </body>
 </html>

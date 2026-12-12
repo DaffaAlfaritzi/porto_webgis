@@ -12,6 +12,8 @@ const EPOCH_LABELS = {
 };
 
 let stationsData = []; // 138 titik gabungan 1-H1/H2, 2-H1/H2, 3-H1/H2
+let baseStationsData = []; // 125 titik dasar dari file .d
+let customStationsData = []; // Titik tambahan dari Supabase
 let postSeismicData = []; // 111 titik gabungan visdis-1..5 (E, N, U)
 let sumatraGeoJSONData = null;
 let currentEpoch = "5";
@@ -135,7 +137,15 @@ async function loadVelocityData() {
     });
   }
 
-  stationsData = combined;
+  baseStationsData = combined;
+  if (typeof window.loadSupabaseCustomStations === "function") {
+    await window.loadSupabaseCustomStations();
+  }
+  refreshCombinedStations();
+}
+
+function refreshCombinedStations() {
+  stationsData = [...baseStationsData, ...customStationsData];
   document.getElementById("statCount").textContent = stationsData.length;
   const toggleCountEl = document.getElementById("toggleStationCount");
   if (toggleCountEl) toggleCountEl.textContent = stationsData.length;
@@ -143,6 +153,41 @@ async function loadVelocityData() {
   populateStationDropdown();
   renderStationsAndVectors();
 }
+
+// Jembatan komunikasi aman antara script.js dan admin.js
+window.WebGISBridge = {
+  getBaseStations: () => baseStationsData,
+  getCustomStations: () => customStationsData,
+  getAllStations: () => stationsData,
+  setCustomStations: (rows) => {
+    customStationsData = rows;
+    refreshCombinedStations();
+  },
+  // Hitung nilai Sundaland otomatis dari selisih gerak lempeng (ITRF - Sunda) pada 125 titik dasar
+  estimateSundalandFromITRF: (lat, lon, itrfEW, itrfNS) => {
+    if (!baseStationsData || baseStationsData.length === 0) {
+      return { sunda_ew: itrfEW, sunda_ns: itrfNS };
+    }
+    const plateOffsets = baseStationsData.map((st) => ({
+      lat: st.lat,
+      lon: st.lon,
+      plate_ew: st.itrf_ew - st.sunda_ew,
+      plate_ns: st.itrf_ns - st.sunda_ns,
+    }));
+    const res = interpolateDatasetIDW(
+      lat,
+      lon,
+      plateOffsets,
+      ["plate_ew", "plate_ns"],
+      12,
+      2,
+    );
+    return {
+      sunda_ew: itrfEW - res.values.plate_ew,
+      sunda_ns: itrfNS - res.values.plate_ns,
+    };
+  },
+};
 
 // Muat 15 file postmodel (visdis-1..5 untuk komponen E, N, dan U)
 async function loadPostSeismicData() {
@@ -676,8 +721,35 @@ function handlePointSelection(lat, lon, exactStationObj = null) {
     </button>
   `;
 
-  clickedMarker.bindPopup(popupHTML, { offset: [0, -4] }).openPopup();
-  updateRightSidebar(lat, lon, v, secInterp, exactStationObj);
+  if (window.innerWidth <= 900) {
+    openMobilePointPopup(popupHTML);
+  } else {
+    clickedMarker.bindPopup(popupHTML, { offset: [0, -4] }).openPopup();
+  }
+}
+
+function openMobilePointPopup(html) {
+  const overlay = document.getElementById("mobilePointPopup");
+  const content = document.getElementById("mobilePopupContent");
+  if (!overlay || !content) return;
+  content.innerHTML = html;
+  overlay.classList.remove("hidden");
+}
+
+function closeMobilePointPopup() {
+  const overlay = document.getElementById("mobilePointPopup");
+  if (overlay) overlay.classList.add("hidden");
+}
+
+const btnCloseMobilePopup = document.getElementById("closeMobilePopup");
+const mobilePopupOverlay = document.getElementById("mobilePointPopup");
+if (btnCloseMobilePopup) {
+  btnCloseMobilePopup.addEventListener("click", closeMobilePointPopup);
+}
+if (mobilePopupOverlay) {
+  mobilePopupOverlay.addEventListener("click", (e) => {
+    if (e.target === mobilePopupOverlay) closeMobilePointPopup();
+  });
 }
 
 window.copyClickedCoords = function (lat, lon, btnEl) {
@@ -878,3 +950,6 @@ function updateVectorScaleLegend() {
 map.on("zoomend moveend", updateVectorScaleLegend);
 
 initAllData();
+
+setTimeout(() => map.invalidateSize(), 250);
+window.addEventListener("resize", () => map.invalidateSize());

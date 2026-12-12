@@ -1126,3 +1126,839 @@ input:checked + .slider:before {
 .dot-post-leg {
   background: #f43f5e;
 }
+
+/* Wadah agar tombol Portofolio & Contact sejajar rapi di kanan navbar */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Tombol Kembali ke Portofolio (Style Pill Biru Muda, senada dengan Contact) */
+.btn-back-portfolio {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.58rem 1.2rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #38bdf8, #0284c7);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  box-shadow: 0 4px 16px rgba(14, 165, 233, 0.32);
+  transition:
+    transform 0.22s ease,
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
+}
+
+.btn-back-portfolio:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+  box-shadow: 0 6px 22px rgba(56, 189, 248, 0.48);
+}
+
+.btn-back-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  transition: transform 0.22s ease;
+}
+
+/* Efek panah sedikit bergeser ke kiri saat di-hover */
+.btn-back-portfolio:hover .btn-back-icon {
+  transform: translateX(-3px);
+}
+
+@media (max-width: 640px) {
+  .nav-actions {
+    gap: 0.45rem;
+  }
+
+  .btn-back-portfolio {
+    padding: 0.48rem 0.9rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* ================= TOMBOL TUTUP (X) POPUP PETA ================= */
+.leaflet-container a.leaflet-popup-close-button,
+.maplibregl-popup-close-button {
+  position: absolute !important;
+  top: 12px !important;
+  right: 12px !important;
+  width: 28px !important;
+  height: 28px !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 50% !important;
+  background-color: #ef4444 !important;
+  color: #ffffff !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35) !important;
+  z-index: 10 !important;
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease !important;
+}
+
+.leaflet-container a.leaflet-popup-close-button span {
+  display: block;
+  line-height: 1;
+}
+
+.leaflet-container a.leaflet-popup-close-button:hover,
+.maplibregl-popup-close-button:hover {
+  background-color: #dc2626 !important;
+  color: #ffffff !important;
+  transform: scale(1.08);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.5) !important;
+}
+
+.leaflet-container a.leaflet-popup-close-button:active,
+.maplibregl-popup-close-button:active {
+  transform: scale(0.96);
+}
+
+/* ============================================================================
+   TOMBOL ADMIN SIDEBAR KIRI & MODAL LOGIN / MINI DASHBOARD
+   ============================================================================ */
+.btn-admin-trigger {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+  background: linear-gradient(
+    135deg,
+    rgba(14, 165, 233, 0.2),
+    rgba(34, 197, 94, 0.16)
+  );
+  color: #e0f2fe;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-admin-trigger:hover {
+  border-color: #38bdf8;
+  background: linear-gradient(
+    135deg,
+    rgba(14, 165, 233, 0.34),
+    rgba(34, 197, 94, 0.26)
+  );
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.admin-modal-box {
+  width: min(94vw, 980px);
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 22px;
+  padding: 22px;
+  background: rgba(11, 21, 32, 0.94);
+}
+
+.admin-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 16px;
+}
+
+.admin-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #38bdf8;
+  margin-bottom: 4px;
+}
+
+.admin-modal-header h3 {
+  font-size: 1.15rem;
+  color: #ffffff;
+}
+
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-email-pill {
+  font-size: 0.74rem;
+  color: #cbd5e1;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+.btn-admin-logout {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-admin-logout:hover {
+  background: rgba(239, 68, 68, 0.34);
+  color: #ffffff;
+}
+
+.admin-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: none;
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.admin-close-btn:hover {
+  background: #dc2626;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Form Login */
+.admin-login-view {
+  max-width: 400px;
+  margin: 10px auto 12px;
+}
+
+.admin-login-desc {
+  font-size: 0.82rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-field label {
+  display: block;
+  font-size: 0.78rem;
+  color: #cbd5e1;
+  margin-bottom: 5px;
+}
+
+.admin-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.86rem;
+  outline: none;
+}
+
+.admin-field input:focus {
+  border-color: #38bdf8;
+}
+
+.btn-admin-primary {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.btn-admin-primary.small {
+  padding: 6px 12px;
+  font-size: 0.76rem;
+}
+
+.btn-admin-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-admin-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.btn-admin-outline {
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-admin-outline:hover {
+  background: rgba(56, 189, 248, 0.25);
+  color: #ffffff;
+}
+
+.btn-admin-ghost {
+  background: transparent;
+  color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.admin-alert {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+}
+
+.admin-alert.success {
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  color: #86efac;
+}
+
+.admin-alert.error {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+
+/* Mini Dashboard Layout */
+.admin-top-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.admin-panel {
+  background: rgba(15, 23, 42, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  padding: 14px;
+}
+
+.admin-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.admin-panel-head.wrap {
+  flex-wrap: wrap;
+}
+
+.admin-panel-head h4 {
+  font-size: 0.86rem;
+  color: #f8fafc;
+}
+
+/* Drag & Drop */
+.admin-dropzone {
+  border: 1.5px dashed rgba(56, 189, 248, 0.45);
+  background: rgba(56, 189, 248, 0.05);
+  border-radius: 14px;
+  padding: 20px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.admin-dropzone:hover,
+.admin-dropzone.drag-over {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.dropzone-icon {
+  font-size: 1.6rem;
+  color: #38bdf8;
+  margin-bottom: 4px;
+}
+
+.dropzone-title {
+  font-size: 0.8rem;
+  color: #e2e8f0;
+  margin-bottom: 5px;
+}
+
+.dropzone-hint {
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+.dropzone-hint code {
+  color: #7dd3fc;
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* Pratinjau Tabel */
+.preview-container {
+  margin-top: 12px;
+}
+
+.preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.preview-summary {
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}
+
+.txt-valid {
+  color: #4ade80;
+  font-weight: 700;
+}
+.txt-err {
+  color: #f87171;
+  font-weight: 700;
+}
+
+.preview-actions {
+  display: flex;
+  gap: 6px;
+}
+
+/* Peta Mini */
+.admin-mini-map {
+  width: 100%;
+  height: 230px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #061523;
+}
+
+.mini-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.7rem;
+  color: #cbd5e1;
+}
+
+.ml-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 4px;
+}
+
+.ml-base {
+  background: #38bdf8;
+}
+.ml-saved {
+  background: #22c55e;
+}
+.ml-new {
+  background: #f97316;
+}
+
+.mini-map-note {
+  margin-top: 8px;
+  font-size: 0.7rem;
+  color: #94a3b8;
+}
+
+/* Daftar Titik & Tabel */
+.admin-list-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.admin-filter-group {
+  display: flex;
+  gap: 4px;
+}
+
+.admin-filter-btn {
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.admin-filter-btn.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: #38bdf8;
+  color: #ffffff;
+}
+
+.admin-search-input {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(15, 23, 42, 0.85);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.76rem;
+  outline: none;
+  width: 170px;
+}
+
+.admin-table-wrap {
+  max-height: 240px;
+  overflow: auto;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-table-wrap.compact {
+  max-height: 155px;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.75rem;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+}
+
+.admin-table th {
+  position: sticky;
+  top: 0;
+  background: #0f1b2b;
+  color: #94a3b8;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.admin-table tr.clickable-row {
+  cursor: pointer;
+}
+
+.admin-table tr.clickable-row:hover {
+  background: rgba(56, 189, 248, 0.09);
+}
+
+.mono-cell {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.status-pill.ok {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+
+.status-pill.err {
+  background: rgba(239, 68, 68, 0.2);
+  color: #fca5a5;
+}
+
+.src-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.src-badge.custom {
+  background: rgba(34, 197, 94, 0.2);
+  color: #4ade80;
+}
+
+.src-badge.base {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+}
+
+.btn-delete-row {
+  background: rgba(239, 68, 68, 0.18);
+  color: #fca5a5;
+  border: 1px solid rgba(239, 68, 68, 0.45);
+  border-radius: 6px;
+  padding: 3px 9px;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-delete-row:hover {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.locked-lbl {
+  font-size: 0.7rem;
+  color: #64748b;
+}
+
+.table-empty-cell {
+  text-align: center !important;
+  color: #94a3b8;
+  padding: 18px !important;
+}
+
+/* ============================================================================
+   POPUP OVERLAY KHUSUS HP (Menimpa Panel Bawah dengan Tombol X Merah)
+   ============================================================================ */
+.mobile-popup-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  background: rgba(4, 10, 18, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 14px;
+}
+
+.mobile-popup-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  max-height: 76vh;
+  overflow-y: auto;
+  background: #ffffff;
+  color: #1e293b;
+  border-radius: 20px;
+  padding: 18px 16px 16px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+}
+
+.mobile-popup-card .popup-card-title {
+  padding-right: 36px;
+}
+
+.mobile-popup-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background-color: #ef4444;
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.35);
+}
+
+/* ============================================================================
+   RESPONSIF KHUSUS HP & TABLET KECIL (Desktop > 900px TIDAK TERPENGARUH)
+   ============================================================================ */
+@media (max-width: 900px) {
+  html,
+  body {
+    height: auto !important;
+    min-height: 100%;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background-color: #07131d;
+  }
+
+  /* Navbar rapi & tidak kepotong */
+  .floating-navbar {
+    position: sticky;
+    top: 0;
+    left: 0;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border-radius: 0;
+    padding: 10px 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+  }
+
+  .nav-left {
+    gap: 8px;
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+
+  .nav-logo {
+    height: 24px;
+  }
+
+  .nav-divider {
+    height: 20px;
+  }
+
+  .nav-title-wrap {
+    font-size: 0.78rem;
+    flex-wrap: wrap;
+    gap: 4px;
+    line-height: 1.25;
+  }
+
+  .nav-actions {
+    width: 100%;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .btn-back-portfolio,
+  .btn-contact {
+    padding: 6px 14px;
+    font-size: 0.78rem;
+  }
+
+  /* Peta berada di bagian atas layar */
+  #map {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: 52vh !important;
+    min-height: 320px;
+    z-index: 1;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.28);
+  }
+
+  /* Sidebar Kiri & Kanan digabung menumpuk vertikal di bawah peta */
+  .sidebar-left,
+  .sidebar-right {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    z-index: 2;
+    pointer-events: auto !important;
+    padding: 14px;
+    gap: 14px !important;
+  }
+
+  .sidebar-left {
+    padding-bottom: 4px;
+  }
+
+  .sidebar-right {
+    padding-top: 8px;
+    padding-bottom: 28px;
+  }
+
+  .info-card {
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
+
+  /* Popup Mobile agar angka E-W | N-S pas di layar HP kecil */
+  .mobile-popup-card .popup-shift-item {
+    grid-template-columns: 1fr auto auto auto !important;
+    gap: 4px;
+    font-size: 0.72rem;
+    white-space: normal;
+  }
+
+  /* Dashboard Admin responsif 1 kolom di HP */
+  .admin-modal-box {
+    width: 96vw;
+    max-height: 92vh;
+    padding: 14px;
+  }
+
+  .admin-top-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-mini-map {
+    height: 200px;
+  }
+
+  .admin-search-input {
+    width: 100%;
+  }
+}
